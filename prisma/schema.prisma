@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  DELIVERYMAN
+}
+
+enum DeliveryStatus {
+  PENDING
+  AWAITING_PICKUP
+  PICKED_UP
+  DELIVERED
+  RETURNED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  cpf          String   @unique
+  passwordHash String
+  role         UserRole
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  statusChanges DeliveryStatusHistory[] @relation("StatusChangedBy")
+  deliveries    Delivery[]              @relation("DeliverymanDeliveries")
+}
+
+model Recipient {
+  id         String   @id @default(cuid())
+  name       String
+  street     String
+  number     String
+  complement String?
+  city       String
+  state      String
+  zipCode    String
+  latitude   Float
+  longitude  Float
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  deliveries    Delivery[]
+  notifications Notification[]
+}
+
+model Delivery {
+  id                String   @id @default(cuid())
+  product           String
+  status            DeliveryStatus @default(PENDING)
+  recipientId       String
+  deliverymanId     String?
+  withdrawnAt       DateTime?
+  deliveredAt       DateTime?
+  returnedAt        DateTime?
+  deliveryPhotoPath String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  recipient     Recipient             @relation(fields: [recipientId], references: [id])
+  deliveryman   User?                 @relation("DeliverymanDeliveries", fields: [deliverymanId], references: [id])
+  statusHistory DeliveryStatusHistory[]
+  notifications Notification[]
+}
+
+model DeliveryStatusHistory {
+  id          String         @id @default(cuid())
+  deliveryId  String
+  status      DeliveryStatus
+  changedById String?
+  createdAt   DateTime       @default(now())
+
+  delivery  Delivery @relation(fields: [deliveryId], references: [id])
+  changedBy User?    @relation("StatusChangedBy", fields: [changedById], references: [id])
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  recipientId String
+  deliveryId  String
+  message     String
+  createdAt   DateTime @default(now())
+
+  recipient Recipient @relation(fields: [recipientId], references: [id])
+  delivery  Delivery  @relation(fields: [deliveryId], references: [id])
+}
