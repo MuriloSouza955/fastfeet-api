@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FastFeet - Prototipo Navegavel</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-content">
+        <p class="tag">FastFeet API</p>
+        <h1>Prototipo navegavel (inspirado no Figma)</h1>
+        <p>
+          Simulacao do app do entregador com estados de entrega e relacao direta com os endpoints.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel app-panel">
+        <div class="panel-head">
+          <h2>Simulador do app mobile</h2>
+          <div class="state-buttons">
+            <button class="ghost active" data-screen="login">Login</button>
+            <button class="ghost" data-screen="list">Lista</button>
+            <button class="ghost" data-screen="details">Detalhes</button>
+          </div>
+        </div>
+
+        <div class="simulator">
+          <aside class="flow-map">
+            <h3>Fluxo + endpoint</h3>
+            <ol>
+              <li><span>Login</span><code>POST /sessions</code></li>
+              <li><span>Ver entregas</span><code>GET /deliveryman/deliveries</code></li>
+              <li><span>Retirar</span><code>PATCH /deliveryman/deliveries/:id/withdraw</code></li>
+              <li><span>Entregar com foto</span><code>PATCH /deliveryman/deliveries/:id/deliver</code></li>
+              <li><span>Devolver</span><code>PATCH /deliveryman/deliveries/:id/return</code></li>
+            </ol>
+          </aside>
+
+          <div class="phone-shell">
+            <div class="screen active" id="screen-login">
+              <article class="phone login-screen">
+                <div class="phone-top"><span>FASTFEET</span></div>
+                <div class="login-copy">
+                  <h3><span>Entregador,</span> voce e nosso maior valor</h3>
+                  <p>Faca seu login para comecar suas entregas.</p>
+                </div>
+                <div class="form-mock">
+                  <div class="field">CPF</div>
+                  <div class="field">Senha</div>
+                  <div class="row-muted"><small>Lembrar-me</small><small>Esqueci minha senha</small></div>
+                  <button id="btn-enter">Entrar</button>
+                </div>
+                <div class="api-chip">POST /sessions</div>
+              </article>
+            </div>
+
+            <div class="screen" id="screen-list">
+              <article class="phone list-screen">
+                <div class="details-header">Entregas</div>
+                <div class="tabs">
+                  <button class="mini active" data-filter="all">Todas</button>
+                  <button class="mini" data-filter="pending">Pendentes</button>
+                  <button class="mini" data-filter="picked">Retiradas</button>
+                  <button class="mini" data-filter="done">Concluidas</button>
+                </div>
+                <div class="delivery-list" id="delivery-list"></div>
+                <div class="api-chip">GET /deliveryman/deliveries</div>
+              </article>
+            </div>
+
+            <div class="screen" id="screen-details">
+              <article class="phone details-screen">
+                <div class="details-header">Detalhes</div>
+                <div class="card-block">
+                  <h4>Dados</h4>
+                  <p><strong>Destinatario</strong><br /><span id="d-recipient">-</span></p>
+                  <p><strong>Endereco</strong><br /><span id="d-address">-</span></p>
+                </div>
+                <div class="card-block">
+                  <h4>Situacao</h4>
+                  <div class="status-grid">
+                    <p><strong>Status</strong><br /><span id="d-status">-</span></p>
+                    <p><strong>Postado em</strong><br /><span id="d-posted">01/07/2020</span></p>
+                    <p><strong>Data de retirada</strong><br /><span id="d-withdrawn">--/--/----</span></p>
+                    <p><strong>Data de entrega</strong><br /><span id="d-delivered">--/--/----</span></p>
+                  </div>
+                  <div class="timeline-wrap">
+                    <strong>Timeline do fluxo</strong>
+                    <div class="timeline-steps" id="timeline-steps">
+                      <div class="timeline-step" data-step="pending">
+                        <span class="dot"></span>
+                        <small>PENDING</small>
+                      </div>
+                      <div class="timeline-line"></div>
+                      <div class="timeline-step" data-step="picked">
+                        <span class="dot"></span>
+                        <small>PICKED_UP</small>
+                      </div>
+                      <div class="timeline-line"></div>
+                      <div class="timeline-step" data-step="done">
+                        <span class="dot"></span>
+                        <small>DELIVERED</small>
+                      </div>
+                      <div class="timeline-line"></div>
+                      <div class="timeline-step" data-step="returned">
+                        <span class="dot"></span>
+                        <small>RETURNED</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="actions">
+                  <button id="btn-withdraw" class="cta">Retirar encomenda</button>
+                  <button id="btn-deliver" class="cta">Confirmar entrega (com foto)</button>
+                  <button id="btn-return" class="cta secondary">Informar devolucao</button>
+                </div>
+                <div class="api-chip" id="details-endpoint">PATCH /deliveryman/deliveries/:id/withdraw</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Painel admin (resumo)</h2>
+        <div class="admin-columns">
+          <div>
+            <h3>Entregadores</h3>
+            <code>GET/POST /admin/deliverymen</code>
+            <code>PUT/DELETE /admin/deliverymen/:id</code>
+            <code>PATCH /admin/users/:id/password</code>
+          </div>
+          <div>
+            <h3>Destinatarios</h3>
+            <code>GET/POST /admin/recipients</code>
+            <code>PUT/DELETE /admin/recipients/:id</code>
+          </div>
+          <div>
+            <h3>Encomendas</h3>
+            <code>GET/POST /admin/deliveries</code>
+            <code>PUT/DELETE /admin/deliveries/:id</code>
+            <code>PATCH /admin/deliveries/:id/awaiting-pickup</code>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
