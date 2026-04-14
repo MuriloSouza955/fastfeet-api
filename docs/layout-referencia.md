@@ -1,28 +1,30 @@
-# Layout de Referencia da FastFeet
+# Layout de referencia — FastFeet (Figma)
 
-O layout evoluiu para um prototipo navegavel, inspirado no Figma, para demonstrar de forma interativa como o app consumiria os endpoints.
+Protótipo HTML/CSS/JS para **apresentação ao cliente**, inspirado no arquivo da comunidade no Figma (paleta roxo `#4C33CC`, amarelo `#FFC042`, tipografia e fluxo mobile).
 
 ## Arquivos
 
-- `reference-layout/index.html`
-- `reference-layout/styles.css`
-- `reference-layout/app.js`
+- `reference-layout/index.html` — estrutura das telas
+- `reference-layout/styles.css` — estilos e componentes
+- `reference-layout/app.js` — navegação e dados mock
 
-## Como visualizar
+## Como abrir
 
-Abra `reference-layout/index.html` no navegador.
+1. Com a API rodando: `http://localhost:3333/` (arquivos servidos pelo Fastify)
+2. Ou abra `reference-layout/index.html` direto no navegador
 
-## O que foi melhorado com base no Figma
+## Telas
 
-- Paleta alinhada aos tokens vistos no design (`#4C33CC`, `#FFC042`, `#F7F5FA`, `#4C4766`, `#6F6C80`)
-- Hierarquia tipografica inspirada nas telas de Login e Detalhes
-- Navegacao entre telas (Login, Lista e Detalhes)
-- Simulacao de estados da encomenda (`pendente`, `retirado`, `entregue`, `devolvido`)
-- Mapeamento direto entre UI e endpoints da API
+| Tela | Conteúdo |
+|------|----------|
+| Splash | Logo, toque ou tempo para seguir |
+| Login | CPF, senha, lembrar-me, link esqueci senha |
+| Esqueci senha | Texto de segurança + endereço da central |
+| Entregas | Hero com mapa ilustrado, abas Pendentes/Feitas, cards, tab bar |
+| Detalhes | Destinatário, endereço, situação, timeline, botões de ação |
 
-## Cobertura funcional no layout
+Barra **Apresentação** abaixo do celular permite saltar entre telas durante a demo.
 
-- Login via CPF/senha (`POST /sessions`)
-- Listagem e filtro de entregas
-- Retirada, confirmacao com foto e devolucao simuladas
-- Resumo do painel admin para CRUDs e mudanca para aguardando retirada
+## Relação com a API
+
+O protótipo usa **dados fictícios no navegador**. A API REST do repositório é o backend real; integração via `fetch` pode ser feita depois se desejado.
