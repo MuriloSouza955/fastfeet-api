@@ -1,10 +1,18 @@
 # FastFeet API
 
-API backend da transportadora ficticia FastFeet com autenticação JWT, RBAC e fluxo completo de encomendas.
+API backend da transportadora ficticia FastFeet com autenticacao JWT, RBAC e fluxo completo de encomendas.
+
+## Stack
+
+- Node.js + TypeScript
+- Fastify
+- Prisma + SQLite
+- Vitest (unitario e E2E)
 
 ## Requisitos implementados
 
 - Login com CPF e senha
+- Dois tipos de usuario (`ADMIN` e `DELIVERYMAN`)
 - CRUD de entregadores (admin)
 - CRUD de destinatarios (admin)
 - CRUD de encomendas (admin)
@@ -25,6 +33,13 @@ npm run prisma:generate
 npm run dev
 ```
 
+## Scripts uteis
+
+- `npm run dev` - inicia API em modo desenvolvimento
+- `npm run build` - compila TypeScript
+- `npm test` - executa testes
+- `npm run test:watch` - executa testes em watch mode
+
 ## Seed de admin
 
 - Endpoint: `POST /seed-admin`
@@ -35,6 +50,7 @@ npm run dev
 
 ### Auth
 - `POST /sessions`
+- `POST /seed-admin`
 
 ### Admin (`role=ADMIN`)
 - `GET/POST /admin/deliverymen`
@@ -52,3 +68,33 @@ npm run dev
 - `PATCH /deliveryman/deliveries/:id/withdraw`
 - `PATCH /deliveryman/deliveries/:id/deliver` (body: `photoPath`)
 - `PATCH /deliveryman/deliveries/:id/return`
+
+## Prototipo de referencia (Figma + endpoints)
+
+Foi criado um layout navegavel para demonstrar como os endpoints seriam consumidos no app mobile:
+
+- `reference-layout/index.html`
+- `reference-layout/styles.css`
+- `reference-layout/app.js`
+- `docs/layout-referencia.md`
+
+### Como visualizar
+
+Abra `reference-layout/index.html` no navegador.
+
+### O que o prototipo simula
+
+- Navegacao entre telas de Login, Lista e Detalhes
+- Filtro de entregas por estado
+- Mudanca de estado da entrega:
+  - `pendente` -> `retirado`
+  - `retirado` -> `entregue`
+  - `retirado` -> `devolvido`
+- Timeline visual do fluxo no detalhe da entrega
+
+## Estrutura principal
+
+- `src/routes` - rotas da API
+- `src/services` - servicos de dominio (status/notificacao)
+- `prisma/schema.prisma` - modelagem do banco
+- `test` - testes unitarios e E2E
