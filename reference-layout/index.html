@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FastFeet - Layout de Referencia</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>FastFeet - Layout de Referencia da API</h1>
+      <p>Fluxo visual para consumo dos endpoints (Admin e Entregador)</p>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>1) Login</h2>
+        <div class="card two-columns">
+          <div>
+            <label>CPF</label>
+            <input placeholder="00000000000" />
+            <label>Senha</label>
+            <input type="password" placeholder="******" />
+            <button>Entrar</button>
+          </div>
+          <div class="api-box">
+            <strong>Endpoint</strong>
+            <code>POST /sessions</code>
+            <p>Retorna token JWT com role do usuario.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2) Painel Admin</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Entregadores</h3>
+            <p>Cadastro e manutencao de entregadores.</p>
+            <ul>
+              <li><code>GET /admin/deliverymen</code></li>
+              <li><code>POST /admin/deliverymen</code></li>
+              <li><code>PUT /admin/deliverymen/:id</code></li>
+              <li><code>DELETE /admin/deliverymen/:id</code></li>
+              <li><code>PATCH /admin/users/:id/password</code></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Destinatarios</h3>
+            <p>Cadastro de dados e endereco de entrega.</p>
+            <ul>
+              <li><code>GET /admin/recipients</code></li>
+              <li><code>POST /admin/recipients</code></li>
+              <li><code>PUT /admin/recipients/:id</code></li>
+              <li><code>DELETE /admin/recipients/:id</code></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Encomendas</h3>
+            <p>Criacao e controle do ciclo da encomenda.</p>
+            <ul>
+              <li><code>GET /admin/deliveries</code></li>
+              <li><code>POST /admin/deliveries</code></li>
+              <li><code>PUT /admin/deliveries/:id</code></li>
+              <li><code>DELETE /admin/deliveries/:id</code></li>
+              <li><code>PATCH /admin/deliveries/:id/awaiting-pickup</code></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>3) App do Entregador</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Entregas Proximas</h3>
+            <p>Lista encomendas disponiveis em um raio configurado.</p>
+            <code>GET /deliveryman/nearby-deliveries?latitude=&longitude=&radiusKm=</code>
+          </article>
+
+          <article class="card">
+            <h3>Minhas Entregas</h3>
+            <p>O entregador visualiza somente as proprias entregas.</p>
+            <code>GET /deliveryman/deliveries</code>
+          </article>
+
+          <article class="card">
+            <h3>Retirada</h3>
+            <p>Assume uma encomenda em aguardando retirada.</p>
+            <code>PATCH /deliveryman/deliveries/:id/withdraw</code>
+          </article>
+
+          <article class="card">
+            <h3>Confirmar Entrega</h3>
+            <p>Exige foto obrigatoria e bloqueia quem nao retirou.</p>
+            <code>PATCH /deliveryman/deliveries/:id/deliver</code>
+            <small>body: { "photoPath": "..." }</small>
+          </article>
+
+          <article class="card">
+            <h3>Devolucao</h3>
+            <p>Marca encomenda como devolvida.</p>
+            <code>PATCH /deliveryman/deliveries/:id/return</code>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>4) Linha de Status e Notificacoes</h2>
+        <div class="timeline">
+          <span>PENDING</span>
+          <span>AWAITING_PICKUP</span>
+          <span>PICKED_UP</span>
+          <span>DELIVERED / RETURNED</span>
+        </div>
+        <p class="note">
+          Toda mudanca de status gera notificacao para o destinatario no backend.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
