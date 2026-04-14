@@ -1,19 +1,28 @@
 # Layout de Referencia da FastFeet
 
-Foi criado um layout visual simples para demonstrar como a aplicacao consumiria os endpoints da API.
+O layout evoluiu para um prototipo navegavel, inspirado no Figma, para demonstrar de forma interativa como o app consumiria os endpoints.
 
 ## Arquivos
 
 - `reference-layout/index.html`
 - `reference-layout/styles.css`
+- `reference-layout/app.js`
 
 ## Como visualizar
 
-Abra o arquivo `reference-layout/index.html` no navegador.
+Abra `reference-layout/index.html` no navegador.
 
-## O que o layout cobre
+## O que foi melhorado com base no Figma
 
-- Tela de login por CPF/senha
-- Painel admin para CRUD de entregadores, destinatarios e encomendas
-- App do entregador com fluxo de retirada, entrega e devolucao
-- Timeline de status com notificacoes
+- Paleta alinhada aos tokens vistos no design (`#4C33CC`, `#FFC042`, `#F7F5FA`, `#4C4766`, `#6F6C80`)
+- Hierarquia tipografica inspirada nas telas de Login e Detalhes
+- Navegacao entre telas (Login, Lista e Detalhes)
+- Simulacao de estados da encomenda (`pendente`, `retirado`, `entregue`, `devolvido`)
+- Mapeamento direto entre UI e endpoints da API
+
+## Cobertura funcional no layout
+
+- Login via CPF/senha (`POST /sessions`)
+- Listagem e filtro de entregas
+- Retirada, confirmacao com foto e devolucao simuladas
+- Resumo do painel admin para CRUDs e mudanca para aguardando retirada
