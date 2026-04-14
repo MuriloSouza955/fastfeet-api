@@ -33,12 +33,77 @@ npm run prisma:generate
 npm run dev
 ```
 
+Apos `npm run dev`, a API fica em **`http://localhost:3333`** (porta padrao; altere com a variavel `PORT` no `.env`).
+
+Abrir **`http://localhost:3333/`** no navegador carrega o **prototipo de login** (arquivos em `reference-layout/` servidos pelo Fastify). Os assets usam as mesmas rotas relativas (`/styles.css`, `/app.js`).
+
+Voce tambem pode abrir `reference-layout/index.html` direto do disco se preferir nao subir o servidor.
+
 ## Scripts uteis
 
 - `npm run dev` - inicia API em modo desenvolvimento
 - `npm run build` - compila TypeScript
 - `npm test` - executa testes
 - `npm run test:watch` - executa testes em watch mode
+- `npm run test:coverage` - cobertura de codigo em `src/` (HTML em `coverage/`)
+
+Os testes incluem `test/api.integration.spec.ts` (fluxo admin + entregador, JWT, CRUD e regras principais). A cobertura de statements em `src/` fica em torno de **90%+** ao rodar `npm run test:coverage` (varia conforme exclusoes do relatório).
+
+## Como testar
+
+Ha **duas coisas diferentes** no projeto:
+
+| O que | Para que serve |
+| ----- | ---------------- |
+| **`http://localhost:3333/`** | Pagina HTML do **prototipo** (fluxo visual simulado no navegador). **Nao** chama a API automaticamente; e so referencia de UX. |
+| **Endpoints REST** (`/sessions`, `/admin/...`, etc.) | **Backend real**: e aqui que voce valida login, CRUD, regras de negocio. |
+
+### 1) Testes automaticos (recomendado no dia a dia)
+
+```bash
+npm test
+```
+
+Roda testes unitarios e E2E (ex.: seed + login).
+
+### 2) Testar a API manualmente (curl)
+
+Com o servidor em execucao (`npm run dev`), use o terminal.
+
+**Criar admin (seed)** — so precisa uma vez (ou ate ja existir):
+
+```bash
+curl -s -X POST http://localhost:3333/seed-admin
+```
+
+**Login e obter token** (guarde o `token` da resposta):
+
+```bash
+curl -s -X POST http://localhost:3333/sessions \
+  -H "Content-Type: application/json" \
+  -d '{"cpf":"00000000000","password":"123456"}'
+```
+
+**Chamar rota protegida de admin** (substitua `SEU_TOKEN`):
+
+```bash
+curl -s http://localhost:3333/admin/deliverymen \
+  -H "Authorization: Bearer SEU_TOKEN"
+```
+
+Fluxo tipico para exercitar tudo: `seed-admin` → login como admin → `POST /admin/recipients`, `POST /admin/deliveries`, `PATCH .../awaiting-pickup` → criar entregador com `POST /admin/deliverymen` → login com CPF do entregador → `GET /deliveryman/deliveries`, `PATCH .../withdraw`, `PATCH .../deliver` com `photoPath`, etc.
+
+### 3) Postman, Insomnia ou Bruno
+
+Importe a base URL `http://localhost:3333`, crie uma variavel `token` e use no header:
+
+`Authorization: Bearer {{token}}`
+
+Facilita repetir o mesmo fluxo sem redigitar curl.
+
+### 4) Se quiser o prototipo chamando a API de verdade
+
+Hoje o JS em `reference-layout/app.js` usa dados **mockados**. Para o navegador conversar com o backend seria preciso implementar `fetch` para `/sessions` e demais rotas (CORS ja nao e problema se tudo vem do mesmo host `localhost:3333`).
 
 ## Seed de admin
 
@@ -69,9 +134,9 @@ npm run dev
 - `PATCH /deliveryman/deliveries/:id/deliver` (body: `photoPath`)
 - `PATCH /deliveryman/deliveries/:id/return`
 
-## Prototipo de referencia (Figma + endpoints)
+## Prototipo de referencia (Figma)
 
-Foi criado um layout navegavel para demonstrar como os endpoints seriam consumidos no app mobile:
+Interface navegavel para **apresentacao ao cliente**, alinhada ao arquivo Figma da comunidade (cores, hierarquia, fluxo do entregador):
 
 - `reference-layout/index.html`
 - `reference-layout/styles.css`
@@ -80,17 +145,24 @@ Foi criado um layout navegavel para demonstrar como os endpoints seriam consumid
 
 ### Como visualizar
 
-Abra `reference-layout/index.html` no navegador.
+Com a API rodando (`npm run dev`), abra **`http://localhost:3333/`** no navegador (o Fastify serve esta pasta na raiz).
 
-### O que o prototipo simula
+Alternativa: abra `reference-layout/index.html` direto do disco.
 
-- Navegacao entre telas de Login, Lista e Detalhes
-- Filtro de entregas por estado
-- Mudanca de estado da entrega:
-  - `pendente` -> `retirado`
-  - `retirado` -> `entregue`
-  - `retirado` -> `devolvido`
-- Timeline visual do fluxo no detalhe da entrega
+### Telas incluidas
+
+- **Splash** — marca (animacao leve) e atalho para login
+- **Login** — headline, campos CPF/senha, lembrar-me, esqueci senha
+- **Esqueci minha senha** — mensagem e endereco da central (como no Figma)
+- **Entregas** — mapa ilustrado no topo, abas **Pendentes** / **Feitas**, cards de encomenda, tab bar inferior
+- **Detalhes** — dados do destinatario, situacao, timeline, acoes (retirar / confirmar / devolver)
+
+Controles extras sob o celular (**Splash / Login / Entregas / Detalhes**) facilitam a demonstracao.
+
+### O que o prototipo simula (dados mock)
+
+- Fluxo entre telas e mudanca de estado das entregas no detalhe
+- **Nao** chama a API automaticamente; o contrato REST continua documentado acima
 
 ## Estrutura principal
 

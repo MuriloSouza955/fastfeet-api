@@ -3,150 +3,243 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FastFeet - Prototipo Navegavel</title>
+    <title>FastFeet — Demonstração</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Condensed:ital,wght@0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
-    <header class="hero">
-      <div class="hero-content">
-        <p class="tag">FastFeet API</p>
-        <h1>Prototipo navegavel (inspirado no Figma)</h1>
-        <p>
-          Simulacao do app do entregador com estados de entrega e relacao direta com os endpoints.
-        </p>
+  <body class="presentation">
+    <header class="demo-banner">
+      <div class="demo-banner-inner">
+        <div class="demo-brand">
+          <span class="demo-logo-mark" aria-hidden="true"></span>
+          <div>
+            <strong>FastFeet</strong>
+            <span>Demonstração visual — baseada no layout Figma (comunidade)</span>
+          </div>
+        </div>
+        <details class="demo-tech">
+          <summary>Detalhes técnicos (API)</summary>
+          <p>
+            Protótipo estático para apresentação. A API REST está documentada no README do repositório.
+            Fluxo sugerido: <code>POST /sessions</code> → <code>GET /deliveryman/deliveries</code> → retirada / entrega.
+          </p>
+        </details>
       </div>
     </header>
 
-    <main class="container">
-      <section class="panel app-panel">
-        <div class="panel-head">
-          <h2>Simulador do app mobile</h2>
-          <div class="state-buttons">
-            <button class="ghost active" data-screen="login">Login</button>
-            <button class="ghost" data-screen="list">Lista</button>
-            <button class="ghost" data-screen="details">Detalhes</button>
-          </div>
-        </div>
+    <main class="demo-main">
+      <div class="demo-layout">
+        <aside class="demo-steps" aria-label="Roteiro da demonstração">
+          <h2>Roteiro para o cliente</h2>
+          <ol>
+            <li><strong>Splash</strong> — marca e carregamento.</li>
+            <li><strong>Login</strong> — CPF e senha (layout Figma).</li>
+            <li><strong>Entregas</strong> — abas Pendentes / Feitas.</li>
+            <li><strong>Detalhes</strong> — dados, situação, ações e timeline.</li>
+          </ol>
+          <p class="demo-hint">Use os botões abaixo do celular para saltar entre telas durante a apresentação.</p>
+        </aside>
 
-        <div class="simulator">
-          <aside class="flow-map">
-            <h3>Fluxo + endpoint</h3>
-            <ol>
-              <li><span>Login</span><code>POST /sessions</code></li>
-              <li><span>Ver entregas</span><code>GET /deliveryman/deliveries</code></li>
-              <li><span>Retirar</span><code>PATCH /deliveryman/deliveries/:id/withdraw</code></li>
-              <li><span>Entregar com foto</span><code>PATCH /deliveryman/deliveries/:id/deliver</code></li>
-              <li><span>Devolver</span><code>PATCH /deliveryman/deliveries/:id/return</code></li>
-            </ol>
-          </aside>
+        <div class="device-wrap">
+          <div class="device-frame">
+            <div class="phone">
+              <!-- Splash -->
+              <section class="view view-splash" id="view-splash" data-view="splash">
+                <div class="status-bar" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="status-icons">■ ■ ▲</span>
+                </div>
+                <div class="splash-body">
+                  <div class="splash-mark" aria-hidden="true"></div>
+                  <p class="splash-hint">Toque para continuar</p>
+                </div>
+                <div class="home-indicator" aria-hidden="true"></div>
+              </section>
 
-          <div class="phone-shell">
-            <div class="screen active" id="screen-login">
-              <article class="phone login-screen">
-                <div class="phone-top"><span>FASTFEET</span></div>
-                <div class="login-copy">
-                  <h3><span>Entregador,</span> voce e nosso maior valor</h3>
-                  <p>Faca seu login para comecar suas entregas.</p>
+              <!-- Login -->
+              <section class="view view-login hidden" id="view-login" data-view="login">
+                <div class="status-bar light" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="status-icons">■ ■ ▲</span>
                 </div>
-                <div class="form-mock">
-                  <div class="field">CPF</div>
-                  <div class="field">Senha</div>
-                  <div class="row-muted"><small>Lembrar-me</small><small>Esqueci minha senha</small></div>
-                  <button id="btn-enter">Entrar</button>
-                </div>
-                <div class="api-chip">POST /sessions</div>
-              </article>
-            </div>
-
-            <div class="screen" id="screen-list">
-              <article class="phone list-screen">
-                <div class="details-header">Entregas</div>
-                <div class="tabs">
-                  <button class="mini active" data-filter="all">Todas</button>
-                  <button class="mini" data-filter="pending">Pendentes</button>
-                  <button class="mini" data-filter="picked">Retiradas</button>
-                  <button class="mini" data-filter="done">Concluidas</button>
-                </div>
-                <div class="delivery-list" id="delivery-list"></div>
-                <div class="api-chip">GET /deliveryman/deliveries</div>
-              </article>
-            </div>
-
-            <div class="screen" id="screen-details">
-              <article class="phone details-screen">
-                <div class="details-header">Detalhes</div>
-                <div class="card-block">
-                  <h4>Dados</h4>
-                  <p><strong>Destinatario</strong><br /><span id="d-recipient">-</span></p>
-                  <p><strong>Endereco</strong><br /><span id="d-address">-</span></p>
-                </div>
-                <div class="card-block">
-                  <h4>Situacao</h4>
-                  <div class="status-grid">
-                    <p><strong>Status</strong><br /><span id="d-status">-</span></p>
-                    <p><strong>Postado em</strong><br /><span id="d-posted">01/07/2020</span></p>
-                    <p><strong>Data de retirada</strong><br /><span id="d-withdrawn">--/--/----</span></p>
-                    <p><strong>Data de entrega</strong><br /><span id="d-delivered">--/--/----</span></p>
+                <div class="login-bg-deco" aria-hidden="true"></div>
+                <div class="login-inner">
+                  <div class="login-topbar">
+                    <span class="logo-foot" aria-hidden="true"></span>
+                    <span class="wordmark">FASTFEET</span>
                   </div>
-                  <div class="timeline-wrap">
-                    <strong>Timeline do fluxo</strong>
-                    <div class="timeline-steps" id="timeline-steps">
-                      <div class="timeline-step" data-step="pending">
-                        <span class="dot"></span>
-                        <small>PENDING</small>
+                  <h1 class="login-headline">
+                    <em>Entregador,</em><br />
+                    você é nosso<br />
+                    maior valor
+                  </h1>
+                  <p class="login-sub">Faça seu login para começar suas entregas.</p>
+
+                  <div class="field-row">
+                    <span class="field-ico user" aria-hidden="true"></span>
+                    <span class="field-sep"></span>
+                    <input type="text" class="field-input" placeholder="CPF" autocomplete="off" readonly />
+                  </div>
+                  <div class="field-row">
+                    <span class="field-ico lock" aria-hidden="true"></span>
+                    <span class="field-sep"></span>
+                    <input type="password" class="field-input" placeholder="Senha" readonly />
+                    <span class="field-eye" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="login-options">
+                    <label class="remember"><input type="checkbox" /> Lembrar-me</label>
+                    <button type="button" class="link-like" id="btn-forgot">Esqueci minha senha</button>
+                  </div>
+                  <button type="button" class="btn-primary" id="btn-enter">Entrar</button>
+                </div>
+                <div class="home-indicator light" aria-hidden="true"></div>
+              </section>
+
+              <!-- Esqueci senha -->
+              <section class="view view-forgot hidden" id="view-forgot" data-view="forgot">
+                <div class="status-bar light" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="status-icons">■ ■ ▲</span>
+                </div>
+                <div class="login-bg-deco" aria-hidden="true"></div>
+                <div class="login-inner forgot-inner">
+                  <div class="login-topbar">
+                    <span class="logo-foot" aria-hidden="true"></span>
+                    <span class="wordmark">FASTFEET</span>
+                  </div>
+                  <h2 class="forgot-title">Esqueceu sua senha?</h2>
+                  <p class="forgot-text">
+                    Por motivos de segurança, para recuperá-la, vá até a central da distribuidora FastFeet.
+                  </p>
+                  <div class="forgot-address">
+                    <span class="lbl">Endereço</span>
+                    <p>Rua Guilherme Gemballa, 260<br />Jardim América, SC — 89 168-000</p>
+                  </div>
+                  <button type="button" class="link-back" id="btn-forgot-back">← Voltar para o login</button>
+                </div>
+                <div class="home-indicator light" aria-hidden="true"></div>
+              </section>
+
+              <!-- Lista -->
+              <section class="view view-list hidden" id="view-list" data-view="list">
+                <div class="status-bar on-purple" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="status-icons">■ ■ ▲</span>
+                </div>
+                <div class="list-hero">
+                  <div class="map-illus" aria-hidden="true"></div>
+                </div>
+                <div class="list-sheet">
+                  <h2 class="list-title">Entregas</h2>
+                  <div class="list-tabs">
+                    <button type="button" class="list-tab active" data-filter="pending">Pendentes</button>
+                    <button type="button" class="list-tab" data-filter="done">Feitas</button>
+                  </div>
+                  <div class="list-divider">
+                    <span class="line"></span>
+                    <span class="count" id="list-count">0 entregas</span>
+                    <span class="line"></span>
+                  </div>
+                  <div class="delivery-list" id="delivery-list"></div>
+                </div>
+                <nav class="tabbar" aria-label="Navegação principal">
+                  <button type="button" class="tabbar-btn active">
+                    <span class="tabbar-ico deliveries"></span>
+                    Entregas
+                  </button>
+                  <button type="button" class="tabbar-btn disabled" disabled title="Protótipo">
+                    <span class="tabbar-ico user"></span>
+                    Perfil
+                  </button>
+                </nav>
+                <div class="home-indicator on-light" aria-hidden="true"></div>
+              </section>
+
+              <!-- Detalhes -->
+              <section class="view view-details hidden" id="view-details" data-view="details">
+                <div class="status-bar on-purple" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="status-icons">■ ■ ▲</span>
+                </div>
+                <header class="details-nav">
+                  <button type="button" class="back-btn" id="btn-back-list" aria-label="Voltar">‹</button>
+                  <span class="details-nav-title">Detalhes</span>
+                </header>
+                <div class="details-scroll">
+                  <div class="card-block card-dados">
+                    <div class="card-title-row">
+                      <span class="card-ico clipboard"></span>
+                      <h3>Dados</h3>
+                    </div>
+                    <p class="field-label">Destinatário</p>
+                    <p class="field-value" id="d-recipient">—</p>
+                    <p class="field-label">Endereço</p>
+                    <p class="field-value address" id="d-address">—</p>
+                  </div>
+                  <div class="card-block card-situacao">
+                    <div class="card-title-row">
+                      <span class="card-ico info"></span>
+                      <h3>Situação</h3>
+                    </div>
+                    <div class="status-grid">
+                      <div>
+                        <p class="field-label">Status</p>
+                        <p class="field-value" id="d-status">—</p>
                       </div>
-                      <div class="timeline-line"></div>
-                      <div class="timeline-step" data-step="picked">
-                        <span class="dot"></span>
-                        <small>PICKED_UP</small>
+                      <div>
+                        <p class="field-label">Postado em</p>
+                        <p class="field-value" id="d-posted">—</p>
                       </div>
-                      <div class="timeline-line"></div>
-                      <div class="timeline-step" data-step="done">
-                        <span class="dot"></span>
-                        <small>DELIVERED</small>
+                      <div>
+                        <p class="field-label">Data de retirada</p>
+                        <p class="field-value" id="d-withdrawn">—</p>
                       </div>
-                      <div class="timeline-line"></div>
-                      <div class="timeline-step" data-step="returned">
-                        <span class="dot"></span>
-                        <small>RETURNED</small>
+                      <div>
+                        <p class="field-label">Data de entrega</p>
+                        <p class="field-value" id="d-delivered">—</p>
+                      </div>
+                    </div>
+                    <div class="timeline-wrap">
+                      <p class="field-label">Andamento</p>
+                      <div class="timeline-steps" id="timeline-steps">
+                        <div class="timeline-step" data-step="pending"><span class="dot"></span><small>Pendente</small></div>
+                        <div class="timeline-line"></div>
+                        <div class="timeline-step" data-step="picked"><span class="dot"></span><small>Retirada</small></div>
+                        <div class="timeline-line"></div>
+                        <div class="timeline-step" data-step="done"><span class="dot"></span><small>Entregue</small></div>
+                        <div class="timeline-line"></div>
+                        <div class="timeline-step" data-step="returned"><span class="dot"></span><small>Devolvido</small></div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="actions">
-                  <button id="btn-withdraw" class="cta">Retirar encomenda</button>
-                  <button id="btn-deliver" class="cta">Confirmar entrega (com foto)</button>
-                  <button id="btn-return" class="cta secondary">Informar devolucao</button>
+                <div class="details-footer">
+                  <div class="details-actions">
+                    <button type="button" class="btn-primary compact" id="btn-withdraw">Retirar encomenda</button>
+                    <button type="button" class="btn-primary compact" id="btn-deliver">Confirmar entrega</button>
+                    <button type="button" class="btn-secondary compact" id="btn-return">Informar devolução</button>
+                  </div>
                 </div>
-                <div class="api-chip" id="details-endpoint">PATCH /deliveryman/deliveries/:id/withdraw</div>
-              </article>
+                <div class="home-indicator on-light" aria-hidden="true"></div>
+              </section>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section class="panel">
-        <h2>Painel admin (resumo)</h2>
-        <div class="admin-columns">
-          <div>
-            <h3>Entregadores</h3>
-            <code>GET/POST /admin/deliverymen</code>
-            <code>PUT/DELETE /admin/deliverymen/:id</code>
-            <code>PATCH /admin/users/:id/password</code>
-          </div>
-          <div>
-            <h3>Destinatarios</h3>
-            <code>GET/POST /admin/recipients</code>
-            <code>PUT/DELETE /admin/recipients/:id</code>
-          </div>
-          <div>
-            <h3>Encomendas</h3>
-            <code>GET/POST /admin/deliveries</code>
-            <code>PUT/DELETE /admin/deliveries/:id</code>
-            <code>PATCH /admin/deliveries/:id/awaiting-pickup</code>
+          <div class="jump-nav" role="toolbar" aria-label="Saltar entre telas">
+            <span class="jump-label">Apresentação:</span>
+            <button type="button" data-jump="splash">Splash</button>
+            <button type="button" data-jump="login">Login</button>
+            <button type="button" data-jump="list">Entregas</button>
+            <button type="button" data-jump="details">Detalhes</button>
           </div>
         </div>
-      </section>
+      </div>
     </main>
 
     <script src="./app.js"></script>
